@@ -45,4 +45,20 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function events()
+    {
+        return $this->hasMany(Event::class);
+    }   
+//utilise if($user->isAdmin()) ou if($user->isEmployee()) dans le code
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+    public function isEmployee(): bool
+    {
+        return $this->role === 'employee';
+    }
 }
+
+
